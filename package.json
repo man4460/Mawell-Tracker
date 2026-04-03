@@ -1,0 +1,11 @@
+{
+  "name": "mawell-system",
+  "private": true,
+  "description": "รันแอปเว็บ Mawell ตัวเดียวจากโฟลเดอร์ราก",
+  "scripts": {
+    "dev": "npm --prefix mawell-dashboard run dev",
+    "build": "npm --prefix mawell-dashboard run build",
+    "start": "npm --prefix mawell-dashboard run start",
+    "lint": "npm --prefix mawell-dashboard run lint"
+  }
+}
