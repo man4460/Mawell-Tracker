@@ -9,7 +9,11 @@ loadEnvConfig(path.join(configDir, ".."));
 loadEnvConfig(configDir);
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  devIndicators: false,
+  output: "standalone",
+  turbopack: {
+    root: configDir,
+  },
 };
 
 export default nextConfig;

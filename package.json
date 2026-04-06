@@ -3,9 +3,22 @@
   "private": true,
   "description": "รันแอปเว็บ Mawell ตัวเดียวจากโฟลเดอร์ราก",
   "scripts": {
+    "postinstall": "npm install --prefix mawell-dashboard",
     "dev": "npm --prefix mawell-dashboard run dev",
     "build": "npm --prefix mawell-dashboard run build",
     "start": "npm --prefix mawell-dashboard run start",
-    "lint": "npm --prefix mawell-dashboard run lint"
+    "lint": "npm --prefix mawell-dashboard run lint",
+    "prod:local": "npm run build && npm run start",
+    "pm2:start": "node -e \"require('fs').mkdirSync('logs',{recursive:true})\" && npx pm2 start ecosystem.config.cjs",
+    "pm2:stop": "npx pm2 stop mawell-dashboard",
+    "pm2:restart": "npx pm2 restart mawell-dashboard",
+    "pm2:reload": "npx pm2 reload ecosystem.config.cjs",
+    "pm2:logs": "npx pm2 logs mawell-dashboard",
+    "pm2:delete": "npx pm2 delete mawell-dashboard",
+    "prod:pm2": "npm run build && node scripts/pm2-after-build.cjs"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.7",
+    "pm2": "^6.0.14"
   }
 }

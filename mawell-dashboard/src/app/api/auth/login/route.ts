@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookieSecureFromRequest } from '@/lib/cookie-secure';
 import { SESSION_COOKIE, getSessionSecret, signSession } from '@/lib/session';
 import { verifyUser } from '@/lib/auth-db';
 
@@ -32,7 +33,7 @@ export async function POST(request: NextRequest) {
   res.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: cookieSecureFromRequest(request),
     path: '/',
     maxAge: 60 * 60 * 24 * 7,
   });
